@@ -398,7 +398,7 @@ async function processPart1(text, tdpHHMM){
       const d = isNaN(r.dqzROV) ? 0 : r.dqzROV;
       r.effectiveROVHeight = (isNaN(r.altROV) && isNaN(r.dqzROV)) ? NaN : (a + d);
     } else {
-      r.effectiveROVHeight = isNaN(r.dqzROV) ? NaN : r.dqzROV;
+      r.effectiveROVHeight = isNaN(r.altROV) ? NaN : r.altROV;
     }
   });
 
