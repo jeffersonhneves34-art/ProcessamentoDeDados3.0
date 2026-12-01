@@ -651,7 +651,7 @@ function processPart1(text, tdpHHMM) {
       const hasDqz = Number.isFinite(record.altROV);
 
       record.effectiveROVHeight =
-        hasAltitude || hasDqz
+        hasDqz || hasAltitude
           ? (hasAltitude ? record.dqzROV : 0) +
             (hasDqz ? record.altROV : 0)
           : NaN;
