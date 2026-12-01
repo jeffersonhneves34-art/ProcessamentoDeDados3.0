@@ -392,13 +392,20 @@ async function processPart1(text, tdpHHMM){
 
   // compute effective height
   validRows.forEach(r => {
-    const tod = r.time.getHours()*3600 + r.time.getMinutes()*60 + r.time.getSeconds();
+    const tod = 
+      r.time.getHours()*3600 + 
+      r.time.getMinutes()*60 + 
+      r.time.getSeconds();
     if(tdpTimeOfDay === null || tod < tdpTimeOfDay){
-      const a = isNaN(r.altROV) ? 0 : r.altROV;
-      const d = isNaN(r.dqzROV) ? 0 : r.dqzROV;
-      r.effectiveROVHeight = (isNaN(r.altROV) && isNaN(r.dqzROV)) ? NaN : (a + d);
+      const dqz = isNaN(r.dqzROV) ? 0 : r.dqzROV;
+      const alt = isNaN(r.altROV) ? 0 : r.altROV;
+      
+      r.effectiveROVHeight = 
+        (isNaN(r.dqzROV) && isNaN(r.altROV)) ? NaN : (dqz + alt);
     } else {
-      r.effectiveROVHeight = isNaN(r.altROV) ? NaN : r.altROV;
+      r.effectiveROVHeight = isNaN(r.dqzROV) 
+       ? NaN 
+       : r.dqzROV;
     }
   });
 
