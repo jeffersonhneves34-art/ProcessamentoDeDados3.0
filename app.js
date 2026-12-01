@@ -748,7 +748,7 @@ function downloadPart3Xlsx(){
   const rows = state.part3.table;
   if(!rows || rows.length===0){ setMessage('Nenhuma tabela pronta para download XLSX.', true); return; }
   // create worksheet
-  const ws_data = [['DATA','HORA','ROV','TMS','DIFERENÇA'], ...rows.map(r=>[r.DATA,r.HORA,r.ROV,r.TMS,r.DIFERENCA])];
+  const ws_data = [['DATA','HORA','ROV','TMS','DIFERENCA'], ...rows.map(r=>[r.DATA,r.HORA,r.ROV,r.TMS,r.DIFERENCA])];
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(ws_data);
   XLSX.utils.book_append_sheet(wb, ws, 'Profundidades');
