@@ -713,7 +713,7 @@ function processPart3(text){
   else{
     const table = document.createElement('table');
     const thead = document.createElement('thead');
-    const titles = ['DATA','HORA','ROV','TMS','DIFERENÇA'];
+    const titles = ['DATA','HORA','ROV','TMS','DIFERENCA'];
     const trh = document.createElement('tr');
     titles.forEach(t => { const th = document.createElement('th'); th.textContent = t; trh.appendChild(th); });
     thead.appendChild(trh); table.appendChild(thead);
