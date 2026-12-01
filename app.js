@@ -646,7 +646,8 @@ function processPart1(text, tdpHHMM) {
       record.time.getSeconds();
 
     if (tdpTimeOfDay === null || secondsOfDay < tdpTimeOfDay) {
-      const hasAltitude = Number.isFinite(record.altROV);
+      // Antes do TDP: soma Alt_ROV e DQZ_ROV.
+        const hasAltitude = Number.isFinite(record.altROV);
       const hasDqz = Number.isFinite(record.dqzROV);
 
       record.effectiveROVHeight =
@@ -655,7 +656,8 @@ function processPart1(text, tdpHHMM) {
             (hasDqz ? record.dqzROV : 0)
           : NaN;
     } else {
-      record.effectiveROVHeight = record.altROV;
+      // No horário do TDP ou depois: usa apenas dqzROV.
+        record.effectiveROVHeight = record.dqzROV;
     }
   }
 
